@@ -3,25 +3,25 @@
 @section('title', 'Inteligencia IA')
 
 @section('content')
-<div class="max-w-7xl mx-auto space-y-6">
+<div class="max-w-7xl mx-auto space-y-5 sm:space-y-6">
 
     <!-- Banner + Selector de cultivo -->
-    <div class="bg-gradient-to-r from-[#063221] via-emerald-950 to-slate-900 rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
+    <div class="bg-gradient-to-r from-[#063221] via-emerald-950 to-slate-900 rounded-2xl p-4 sm:p-6 text-white shadow-lg relative overflow-hidden">
         <div class="absolute -right-10 -bottom-10 opacity-10 text-emerald-300 pointer-events-none">
-            <i class="fa-solid fa-brain text-[12rem]"></i>
+            <i class="fa-solid fa-brain text-[10rem] sm:text-[12rem]"></i>
         </div>
         <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <div>
+            <div class="min-w-0">
                 <span class="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 inline-block mb-2">
                     <i class="fa-solid fa-sparkles mr-1"></i> Diagnóstico Agrotech
                 </span>
-                <h1 class="text-2xl font-bold tracking-tight">Centro de Diagnóstico de Cultivos</h1>
+                <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Centro de Diagnóstico de Cultivos</h1>
                 <p class="text-xs text-emerald-100/80 mt-1 max-w-2xl">
                     Analiza en tiempo real las 7 variables del sensor contra el perfil de referencia del tipo de cultivo.
                 </p>
             </div>
 
-            <form method="GET" action="{{ route('ia.index') }}" class="w-full md:w-72">
+            <form method="GET" action="{{ route('ia.index') }}" class="w-full md:w-72 flex-shrink-0">
                 <label class="text-[10px] uppercase tracking-wider text-emerald-200 font-bold block mb-1">Cultivo a analizar</label>
                 <select name="cultivo" onchange="this.form.submit()" class="w-full px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-900 bg-white border-none focus:outline-none focus:ring-2 focus:ring-emerald-400">
                     @forelse($cultivos as $c)
@@ -82,21 +82,21 @@
             'tips'             => array_map(fn($t) => ['nivel' => $t['nivel'], 'titulo' => $t['titulo'], 'mensaje' => $t['mensaje']], $diagnostico),
         ];
     @endphp
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
 
         <!-- Diagnóstico + Chat (2 columnas) -->
-        <div class="lg:col-span-2 space-y-6">
+        <div class="lg:col-span-2 space-y-4 sm:space-y-6 min-w-0">
 
-            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4">
-                <div class="flex items-center justify-between">
-                    <div>
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="min-w-0">
                         <h2 class="text-sm font-bold text-slate-900">{{ $seleccionado['nombre'] }} <span class="text-slate-400 font-normal">({{ $seleccionado['lote'] }})</span></h2>
                         <p class="text-[11px] text-slate-500">
                             {{ $seleccionado['sector'] }} • {{ $seleccionado['sistema'] }} • Perfil: {{ $perfilUmbrales['label'] ?? 'General' }}
                             @if($datosParaChat['ultima_lectura']) • Última lectura: {{ $datosParaChat['ultima_lectura'] }} @endif
                         </p>
                     </div>
-                    <span class="px-3 py-1 rounded-full text-[10px] font-bold {{ $badgeEstado[$estadoGeneral] ?? 'bg-slate-100 text-slate-700' }}">
+                    <span class="px-3 py-1 rounded-full text-[10px] font-bold self-start sm:self-auto flex-shrink-0 {{ $badgeEstado[$estadoGeneral] ?? 'bg-slate-100 text-slate-700' }}">
                         {{ $estadoGeneral }}
                     </span>
                 </div>
@@ -108,7 +108,7 @@
                             <div class="w-8 h-8 rounded-lg bg-white flex items-center justify-center {{ $c['texto'] }} flex-shrink-0">
                                 <i class="fa-solid {{ $tip['icono'] }}"></i>
                             </div>
-                            <div>
+                            <div class="min-w-0">
                                 <p class="text-xs font-bold {{ $c['texto'] }}">{{ $tip['titulo'] }}</p>
                                 <p class="text-[11px] text-slate-600 mt-0.5">{{ $tip['mensaje'] }}</p>
                             </div>
@@ -120,23 +120,23 @@
             </div>
 
             <!-- Asistente (chat con datos reales, no inventa nada) -->
-            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm flex flex-col h-[420px]">
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm flex flex-col h-[380px] sm:h-[420px]">
                 <div class="p-4 border-b border-slate-100 flex items-center gap-3 bg-slate-50/50 rounded-t-2xl">
-                    <div class="w-9 h-9 rounded-xl bg-[#063221] text-emerald-400 flex items-center justify-center">
+                    <div class="w-9 h-9 rounded-xl bg-[#063221] text-emerald-400 flex items-center justify-center flex-shrink-0">
                         <i class="fa-solid fa-robot"></i>
                     </div>
-                    <div>
-                        <h3 class="text-xs font-bold text-slate-900">Asistente de {{ $seleccionado['nombre'] }}</h3>
-                        <p class="text-[10px] text-slate-500">Responde con las 7 lecturas reales y el perfil {{ $perfilUmbrales['label'] ?? 'General' }}.</p>
+                    <div class="min-w-0">
+                        <h3 class="text-xs font-bold text-slate-900 truncate">Asistente de {{ $seleccionado['nombre'] }}</h3>
+                        <p class="text-[10px] text-slate-500 truncate">Responde con las 7 lecturas reales y el perfil {{ $perfilUmbrales['label'] ?? 'General' }}.</p>
                     </div>
                 </div>
 
-                <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-3 text-xs"></div>
+                <div id="chat-messages" class="flex-1 p-3.5 sm:p-4 overflow-y-auto space-y-3 text-xs"></div>
 
                 <form id="chat-form" class="p-3 border-t border-slate-100 flex items-center gap-2">
                     <input id="chat-input" type="text" autocomplete="off" placeholder="Ej. ¿Cómo va mi planta? ¿Cuál es el pH o la CE?"
-                           class="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none focus:border-emerald-500 transition">
-                    <button type="submit" class="w-9 h-9 rounded-xl bg-[#063221] hover:bg-emerald-900 text-white flex items-center justify-center transition">
+                           class="flex-1 min-w-0 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none focus:border-emerald-500 transition">
+                    <button type="submit" class="w-9 h-9 rounded-xl bg-[#063221] hover:bg-emerald-900 text-white flex items-center justify-center transition flex-shrink-0">
                         <i class="fa-solid fa-paper-plane text-xs"></i>
                     </button>
                 </form>
@@ -144,25 +144,25 @@
         </div>
 
         <!-- Progreso + rangos de referencia -->
-        <div class="space-y-6">
-            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+        <div class="space-y-4 sm:space-y-6 min-w-0">
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5">
                 <h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
                     <i class="fa-solid fa-calendar-check text-emerald-600"></i> Progreso del Ciclo
                 </h3>
-                <div class="flex items-end justify-between mb-1.5">
-                    <span class="text-3xl font-extrabold text-slate-900">{{ $seleccionado['progreso'] }}%</span>
+                <div class="flex items-end justify-between mb-1.5 gap-2">
+                    <span class="text-2xl sm:text-3xl font-extrabold text-slate-900">{{ $seleccionado['progreso'] }}%</span>
                     <span class="text-[11px] text-slate-500">Día {{ $seleccionado['dia_actual'] }} de {{ $seleccionado['dia_total'] }}</span>
                 </div>
                 <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden mb-3">
                     <div class="bg-emerald-500 h-full rounded-full" style="width: {{ $seleccionado['progreso'] }}%"></div>
                 </div>
-                <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 flex items-center justify-between">
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 flex items-center justify-between gap-2">
                     <span class="text-[11px] text-slate-500 font-medium">Cosecha estimada</span>
                     <span class="text-xs font-bold text-slate-800">{{ $datosParaChat['cosecha_estimada'] ?? 'Sin definir' }}</span>
                 </div>
             </div>
 
-            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5">
                 <h3 class="text-sm font-bold text-slate-900 mb-1 flex items-center gap-2">
                     <i class="fa-solid fa-sliders text-indigo-600"></i> Rangos de Referencia
                 </h3>
@@ -170,11 +170,11 @@
                 <div class="space-y-2 text-xs">
                     @foreach($rangosResumen as $item)
                         @php $r = $item['rango']; @endphp
-                        <div class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-100 flex items-center justify-between">
+                        <div class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-100 flex items-center justify-between gap-2">
                             <span class="text-slate-600 font-semibold">{{ $item['label'] }}</span>
                             @if($r)
                                 @php $u = !empty($r['unidad']) ? ' ' . $r['unidad'] : ''; @endphp
-                                <span class="font-bold text-slate-800">{{ $r['min'] }} - {{ $r['max'] }}{{ $u }}</span>
+                                <span class="font-bold text-slate-800 text-right">{{ $r['min'] }} - {{ $r['max'] }}{{ $u }}</span>
                             @else
                                 <span class="text-slate-400">—</span>
                             @endif

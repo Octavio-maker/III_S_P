@@ -3,25 +3,25 @@
 @section('title', 'Administración')
 
 @section('content')
-<div class="max-w-7xl mx-auto space-y-6">
+<div class="max-w-7xl mx-auto space-y-5 sm:space-y-6">
 
     <!-- Welcome / Admin Header Banner -->
-    <div class="bg-gradient-to-r from-slate-900 via-[#063221] to-slate-900 rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
+    <div class="bg-gradient-to-r from-slate-900 via-[#063221] to-slate-900 rounded-2xl p-5 sm:p-6 text-white shadow-lg relative overflow-hidden">
         <div class="absolute -right-6 -bottom-6 opacity-10 text-amber-300 pointer-events-none">
-            <i class="fa-solid fa-user-shield text-9xl"></i>
+            <i class="fa-solid fa-user-shield text-8xl sm:text-9xl"></i>
         </div>
         <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
                 <span class="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-amber-500/20 text-amber-300 border border-amber-400/30 inline-block mb-2">
                     <i class="fa-solid fa-lock mr-1"></i> Área Restringida
                 </span>
-                <h1 class="text-2xl font-bold tracking-tight">Panel de Control de Usuarios y Configuración</h1>
+                <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Panel de Control de Usuarios y Configuración</h1>
                 <p class="text-xs text-slate-300 mt-1 max-w-2xl">
                     Gestión de accesos reales de Firestore, roles de personal y estado de los sensores IoT.
                 </p>
             </div>
             <div class="flex items-center gap-2">
-                <button type="button" onclick="abrirModalUsuario()" class="px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs rounded-xl transition shadow-md flex items-center gap-2">
+                <button type="button" onclick="abrirModalUsuario()" class="w-full sm:w-auto justify-center px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs rounded-xl transition shadow-md flex items-center gap-2">
                     <i class="fa-solid fa-user-plus"></i> Registrar Usuario
                 </button>
             </div>
@@ -29,48 +29,48 @@
     </div>
 
     <!-- Metric Cards Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
 
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
-            <div>
-                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Usuarios Registrados</span>
-                <span class="text-2xl font-extrabold text-slate-900 mt-1 block">{{ $totalUsuarios }}</span>
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between gap-2">
+            <div class="min-w-0">
+                <span class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block truncate">Usuarios</span>
+                <span class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1 block">{{ $totalUsuarios }}</span>
                 <span class="text-[11px] text-emerald-600 font-medium mt-1 inline-block">{{ $usuariosActivos }} Activos</span>
             </div>
-            <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg sm:text-xl flex-shrink-0">
                 <i class="fa-solid fa-users"></i>
             </div>
         </div>
 
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
-            <div>
-                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Dispositivos IoT</span>
-                <span class="text-2xl font-extrabold text-slate-900 mt-1 block">{{ $totalSensores }} Sensores</span>
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between gap-2">
+            <div class="min-w-0">
+                <span class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block truncate">Dispositivos IoT</span>
+                <span class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1 block">{{ $totalSensores }}</span>
                 <span class="text-[11px] text-emerald-600 font-medium mt-1 inline-block">{{ $sensoresActivos }} Encendidos</span>
             </div>
-            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg sm:text-xl flex-shrink-0">
                 <i class="fa-solid fa-microchip"></i>
             </div>
         </div>
 
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
-            <div>
-                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Conexión Firestore</span>
-                <span class="text-2xl font-extrabold {{ $firestoreActivo ? 'text-emerald-600' : 'text-red-600' }} mt-1 block">{{ $firestoreActivo ? 'Conectado' : 'Error' }}</span>
-                <span class="text-[11px] text-slate-500 font-medium mt-1 truncate max-w-[160px] block">{{ $firestoreActivo ? 'proyecto: sistema-hidroponico' : $errorConexion }}</span>
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between gap-2">
+            <div class="min-w-0">
+                <span class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block truncate">Firestore</span>
+                <span class="text-lg sm:text-2xl font-extrabold {{ $firestoreActivo ? 'text-emerald-600' : 'text-red-600' }} mt-1 block truncate">{{ $firestoreActivo ? 'Conectado' : 'Error' }}</span>
+                <span class="text-[11px] text-slate-500 font-medium mt-1 truncate block">{{ $firestoreActivo ? 'sistema-hidroponico' : $errorConexion }}</span>
             </div>
-            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg sm:text-xl flex-shrink-0">
                 <i class="fa-solid fa-database"></i>
             </div>
         </div>
 
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
-            <div>
-                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Alertas Activas</span>
-                <span class="text-2xl font-extrabold {{ $alertasActivas > 0 ? 'text-red-600' : 'text-slate-900' }} mt-1 block">{{ $alertasActivas }}</span>
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between gap-2">
+            <div class="min-w-0">
+                <span class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block truncate">Alertas Activas</span>
+                <span class="text-xl sm:text-2xl font-extrabold {{ $alertasActivas > 0 ? 'text-red-600' : 'text-slate-900' }} mt-1 block">{{ $alertasActivas }}</span>
                 <span class="text-[11px] text-slate-500 font-medium mt-1 inline-block">Sin revisar</span>
             </div>
-            <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg sm:text-xl flex-shrink-0">
                 <i class="fa-solid fa-shield-halved"></i>
             </div>
         </div>
@@ -81,23 +81,26 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
         <!-- Users Management Table (2 Columns) -->
-        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col justify-between">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col justify-between min-w-0">
 
             <div>
-                <div class="p-5 border-b border-slate-100">
-                    <h2 class="text-sm font-bold text-slate-900">Gestión de Usuarios</h2>
-                    <p class="text-[11px] text-slate-500">Administra accesos y roles guardados en Firestore.</p>
+                <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-sm font-bold text-slate-900">Gestión de Usuarios</h2>
+                        <p class="text-[11px] text-slate-500">Administra accesos y roles guardados en Firestore.</p>
+                    </div>
+                    <span class="lg:hidden text-[10px] text-slate-400">Desliza →</span>
                 </div>
 
                 <div class="overflow-x-auto">
-                    <table class="w-full text-xs">
+                    <table class="w-full min-w-[640px] text-xs">
                         <thead>
                             <tr class="bg-slate-50 text-left text-slate-500 uppercase text-[10px]">
-                                <th class="py-3 px-4">Usuario</th>
-                                <th class="py-3 px-4">Correo</th>
-                                <th class="py-3 px-4">Rol</th>
-                                <th class="py-3 px-4">Estado</th>
-                                <th class="py-3 px-4 text-right">Acciones</th>
+                                <th class="py-3 px-4 whitespace-nowrap">Usuario</th>
+                                <th class="py-3 px-4 whitespace-nowrap">Correo</th>
+                                <th class="py-3 px-4 whitespace-nowrap">Rol</th>
+                                <th class="py-3 px-4 whitespace-nowrap">Estado</th>
+                                <th class="py-3 px-4 text-right whitespace-nowrap">Acciones</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -106,14 +109,16 @@
                                     $iniciales = collect(explode(' ', $usuario['nombre']))->map(fn($p) => mb_substr($p, 0, 1))->take(2)->implode('');
                                 @endphp
                                 <tr class="hover:bg-slate-50/60 transition border-t border-slate-100">
-                                    <td class="py-3 px-4 flex items-center gap-2.5">
-                                        <div class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-[10px]">
-                                            {{ strtoupper($iniciales) }}
+                                    <td class="py-3 px-4 whitespace-nowrap">
+                                        <div class="flex items-center gap-2.5">
+                                            <div class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-[10px] flex-shrink-0">
+                                                {{ strtoupper($iniciales) }}
+                                            </div>
+                                            <span class="font-bold text-slate-900">{{ $usuario['nombre'] }}</span>
                                         </div>
-                                        <span class="font-bold text-slate-900">{{ $usuario['nombre'] }}</span>
                                     </td>
-                                    <td class="py-3 px-4 text-slate-500">{{ $usuario['correo'] }}</td>
-                                    <td class="py-3 px-4">
+                                    <td class="py-3 px-4 text-slate-500 whitespace-nowrap">{{ $usuario['correo'] }}</td>
+                                    <td class="py-3 px-4 whitespace-nowrap">
                                         @if($usuario['correo'] === session('user_email'))
                                             <span class="text-[10px] font-bold rounded-md border bg-amber-50 text-amber-800 border-amber-200 px-2 py-1 inline-block">
                                                 {{ $usuario['rol'] }}
@@ -128,12 +133,12 @@
                                             </form>
                                         @endif
                                     </td>
-                                    <td class="py-3 px-4">
+                                    <td class="py-3 px-4 whitespace-nowrap">
                                         <span class="inline-flex items-center gap-1 font-bold {{ $usuario['estado'] === 'Activo' ? 'text-emerald-600' : 'text-slate-400' }}">
                                             <span class="w-1.5 h-1.5 rounded-full {{ $usuario['estado'] === 'Activo' ? 'bg-emerald-500' : 'bg-slate-300' }}"></span> {{ $usuario['estado'] }}
                                         </span>
                                     </td>
-                                    <td class="py-3 px-4 text-right">
+                                    <td class="py-3 px-4 text-right whitespace-nowrap">
                                         @if($usuario['correo'] === session('user_email'))
                                             <span class="text-[10px] text-slate-400 font-semibold inline-flex items-center gap-1" title="No puedes modificar tu propio usuario">
                                                 <i class="fa-solid fa-lock"></i> Tú
@@ -171,7 +176,7 @@
         </div>
 
         <!-- Right Sidebar: Nodos, Credentials & Alerts -->
-        <div class="space-y-6">
+        <div class="space-y-6 min-w-0">
 
             <!-- Nodos de Sensores IoT -->
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
@@ -182,9 +187,9 @@
                 <div class="space-y-2.5 text-xs max-h-64 overflow-y-auto">
                     @forelse($sensores ?? [] as $sensor)
                         <div class="p-2.5 bg-slate-50 rounded-xl border border-slate-100 space-y-1">
-                            <div class="flex items-center justify-between font-bold text-slate-800">
-                                <span>{{ $sensor['nombre_nodo'] }}</span>
-                                <span class="text-[10px] px-2 py-0.5 rounded-full {{ $sensor['encendido'] ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600' }}">
+                            <div class="flex items-center justify-between font-bold text-slate-800 gap-2">
+                                <span class="truncate">{{ $sensor['nombre_nodo'] }}</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded-full flex-shrink-0 {{ $sensor['encendido'] ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600' }}">
                                     {{ $sensor['encendido'] ? 'Encendido' : 'Apagado' }}
                                 </span>
                             </div>
@@ -208,11 +213,11 @@
                 </h3>
 
                 <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/70 space-y-2 text-xs">
-                    <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-between gap-2">
                         <span class="text-slate-500 font-medium">Proyecto:</span>
-                        <span class="font-mono font-bold text-slate-800">sistema-hidroponico-97751</span>
+                        <span class="font-mono font-bold text-slate-800 truncate">sistema-hidroponico-97751</span>
                     </div>
-                    <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-between gap-2">
                         <span class="text-slate-500 font-medium">Conexión:</span>
                         <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded {{ $firestoreActivo ? 'text-emerald-700 bg-emerald-50' : 'text-red-700 bg-red-50' }}">
                             {{ $firestoreActivo ? 'Activa' : 'Con errores' }}
@@ -234,7 +239,7 @@
                 <div class="space-y-2.5 text-xs max-h-72 overflow-y-auto">
                     @forelse($alertas as $alerta)
                         <div class="p-2.5 bg-slate-50 rounded-xl border border-slate-100">
-                            <div class="flex items-center justify-between font-bold text-slate-800">
+                            <div class="flex items-center justify-between font-bold text-slate-800 gap-2">
                                 <span class="{{ $alerta['revisada'] ? 'text-slate-500' : 'text-red-600' }}">
                                     {{ $alerta['revisada'] ? 'Revisada' : 'Pendiente' }}
                                 </span>

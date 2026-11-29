@@ -13,10 +13,10 @@
         [x-cloak] { display: none !important; }
     </style>
 </head>
-<body class="bg-gray-100 flex min-h-screen text-gray-800">
+<body class="bg-gray-100 flex min-h-screen text-gray-800 overflow-x-hidden">
 
-    <!-- SIDEBAR LEFT -->
-    <aside class="w-64 bg-white border-r border-gray-200 flex flex-col justify-between p-5 fixed h-full z-10">
+    <!-- SIDEBAR LEFT (Solo Escritorio >= 1024px) -->
+    <aside class="hidden lg:flex w-64 bg-white border-r border-gray-200 flex-col justify-between p-5 fixed h-full z-20">
         <div>
             <!-- Logo Brand -->
             <a href="{{ route('dashboard') }}" class="flex items-center gap-3 px-2 mb-8">
@@ -29,7 +29,7 @@
                 </div>
             </a>
 
-            <!-- Botón Agregar Nuevo Cultivo (abre el modal, funciona en cualquier página) -->
+            <!-- Botón Agregar Nuevo Cultivo -->
             <button type="button" onclick="abrirModalCultivo()" class="w-full py-2.5 px-4 bg-[#063221] hover:bg-[#042317] text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-2 mb-6 transition shadow-sm">
                 <i class="fa-solid fa-plus"></i>
                 <span>Agregar Nuevo Cultivo</span>
@@ -72,28 +72,39 @@
     </aside>
 
     <!-- MAIN CONTENT CONTAINER -->
-    <div class="flex-1 ml-64 flex flex-col min-h-screen">
+    <div class="flex-1 w-full lg:ml-64 flex flex-col min-h-screen">
 
         <!-- NAVBAR TOP -->
-        <header class="h-16 bg-white/80 backdrop-blur-md border-b border-gray-200 px-8 flex items-center justify-between sticky top-0 z-20">
-            <!-- Buscador -->
-            <div class="relative w-96">
+        <header class="h-16 bg-white/90 backdrop-blur-md border-b border-gray-200 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sticky top-0 z-20">
+            <!-- Logo Compacto (Solo Móvil) -->
+            <a href="{{ route('dashboard') }}" class="flex lg:hidden items-center gap-2.5 flex-shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-[#063221] text-white flex items-center justify-center shadow-sm">
+                    <i class="fa-solid fa-leaf text-base"></i>
+                </div>
+                <div>
+                    <h2 class="font-bold text-base text-gray-900 leading-none">Pouani</h2>
+                    <span class="text-[9px] font-semibold text-gray-400 uppercase tracking-wider">Agrotech</span>
+                </div>
+            </a>
+
+            <!-- Buscador (Escritorio y Tablet) -->
+            <div class="relative hidden md:block w-72 lg:w-96">
                 <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
                 <input type="text" placeholder="Buscar cultivos, sensores..." class="w-full pl-9 pr-4 py-2 bg-gray-100/80 border-none rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-800/20">
             </div>
 
             <!-- Profile & Notifications -->
-            <div class="flex items-center gap-4">
+            <div class="flex items-center gap-2.5 sm:gap-4 ml-auto">
 
                 <!-- Notificaciones -->
                 <div class="relative">
-                    <button type="button" onclick="toggleDropdown('dropdown-notif')" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-gray-200 transition relative">
+                    <button type="button" onclick="toggleDropdown('dropdown-notif')" class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-gray-200 transition relative">
                         <i class="fa-regular fa-bell text-xs"></i>
                         @if(($navAlertas ?? collect())->count() > 0)
-                            <span class="w-2 h-2 bg-red-500 rounded-full absolute top-1 right-1"></span>
+                            <span class="w-2 h-2 bg-red-500 rounded-full absolute top-1.5 right-1.5"></span>
                         @endif
                     </button>
-                    <div id="dropdown-notif" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-xl border border-gray-100 z-30 overflow-hidden">
+                    <div id="dropdown-notif" class="hidden fixed sm:absolute left-4 right-4 sm:left-auto sm:right-0 mt-2 sm:w-80 bg-white rounded-xl shadow-xl border border-gray-100 z-30 overflow-hidden">
                         <div class="px-4 py-3 border-b border-gray-100 flex items-center justify-between">
                             <span class="text-xs font-bold text-gray-900">Notificaciones</span>
                             <span class="text-[10px] text-gray-400">{{ ($navAlertas ?? collect())->count() }} activa(s)</span>
@@ -118,22 +129,25 @@
 
                 <!-- Configuración / Perfil -->
                 <div class="relative">
-                    <button type="button" onclick="toggleDropdown('dropdown-config')" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-gray-200 transition">
+                    <button type="button" onclick="toggleDropdown('dropdown-config')" class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-gray-200 transition">
                         <i class="fa-solid fa-gear text-xs"></i>
                     </button>
                     <div id="dropdown-config" class="hidden absolute right-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-gray-100 z-30 overflow-hidden">
                         <div class="px-4 py-3 border-b border-gray-100">
                             <p class="text-xs font-bold text-gray-900">{{ session('user_name', 'Usuario') }}</p>
-                            <p class="text-[11px] text-gray-500">{{ session('user_email', '') }}</p>
+                            <p class="text-[11px] text-gray-500 truncate">{{ session('user_email', '') }}</p>
                             <span class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">{{ session('user_role', 'Encargado') }}</span>
                         </div>
                         <div class="py-1">
                             @if(session('user_role') === 'Administrador')
-                            <a href="{{ route('admin.index') }}" class="flex items-center gap-2 px-4 py-2 text-xs text-gray-600 hover:bg-gray-50">
+                            <a href="{{ route('admin.index') }}" class="flex items-center gap-2 px-4 py-2.5 text-xs text-gray-600 hover:bg-gray-50">
                                 <i class="fa-solid fa-shield-halved w-4"></i> Administración
                             </a>
                             @endif
-                            <a href="{{ route('logout') }}" class="flex items-center gap-2 px-4 py-2 text-xs text-red-600 hover:bg-red-50">
+                            <a href="mailto:soporte@pouani.com" class="flex items-center gap-2 px-4 py-2.5 text-xs text-gray-600 hover:bg-gray-50">
+                                <i class="fa-regular fa-circle-question w-4"></i> Soporte
+                            </a>
+                            <a href="{{ route('logout') }}" class="flex items-center gap-2 px-4 py-2.5 text-xs text-red-600 hover:bg-red-50">
                                 <i class="fa-solid fa-arrow-right-from-bracket w-4"></i> Cerrar Sesión
                             </a>
                         </div>
@@ -147,7 +161,7 @@
         </header>
 
         <!-- DINAMIC PAGE CONTENT -->
-        <main class="p-8 flex-1">
+        <main class="p-4 sm:p-6 lg:p-8 pb-24 lg:pb-8 flex-1 w-full max-w-full">
 
             @if(session('success'))
                 <div class="mb-4 px-4 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
@@ -163,6 +177,36 @@
             @yield('content')
         </main>
     </div>
+
+    <!-- BOTTOM NAVIGATION BAR (Solo Móvil < 1024px, estilo App Nativa) -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-gray-200 px-2 py-1.5 z-30 flex items-center justify-around shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+        <a href="{{ route('dashboard') }}" class="flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-semibold transition {{ request()->routeIs('dashboard') ? 'text-[#063221]' : 'text-gray-400 hover:text-gray-700' }}">
+            <i class="fa-solid fa-border-all text-base mb-0.5"></i>
+            <span>Panel</span>
+        </a>
+
+        <a href="{{ route('cultivos.index') }}" class="flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-semibold transition {{ request()->routeIs('cultivos.*') ? 'text-[#063221]' : 'text-gray-400 hover:text-gray-700' }}">
+            <i class="fa-solid fa-wheat-awn text-base mb-0.5"></i>
+            <span>Cultivos</span>
+        </a>
+
+        <!-- Botón Central Flotante (+) para Agregar Cultivo -->
+        <button type="button" onclick="abrirModalCultivo()" aria-label="Agregar Nuevo Cultivo" class="w-11 h-11 -mt-5 rounded-full bg-[#063221] hover:bg-[#042317] text-white flex items-center justify-center shadow-lg border-4 border-white active:scale-95 transition">
+            <i class="fa-solid fa-plus text-base"></i>
+        </button>
+
+        <a href="{{ route('ia.index') }}" class="flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-semibold transition {{ request()->routeIs('ia.*') ? 'text-[#063221]' : 'text-gray-400 hover:text-gray-700' }}">
+            <i class="fa-solid fa-brain text-base mb-0.5"></i>
+            <span>IA</span>
+        </a>
+
+        @if(session('user_role') === 'Administrador')
+        <a href="{{ route('admin.index') }}" class="flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-semibold transition {{ request()->routeIs('admin.*') ? 'text-[#063221]' : 'text-gray-400 hover:text-gray-700' }}">
+            <i class="fa-solid fa-shield-halved text-base mb-0.5"></i>
+            <span>Admin</span>
+        </a>
+        @endif
+    </nav>
 
     @include('partials.modal-nuevo-cultivo')
 

@@ -3,7 +3,7 @@
 @section('title', 'Cultivos')
 
 @section('content')
-<div class="max-w-7xl mx-auto space-y-6">
+<div class="max-w-7xl mx-auto space-y-5 sm:space-y-6">
 
     @if(session('success'))
         <div class="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-xs font-semibold flex items-center gap-2">
@@ -20,14 +20,14 @@
     @endif
 
     <!-- Header Section & Action Buttons -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-            <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Gestión de Cultivos y Lotes</h1>
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+        <div class="min-w-0">
+            <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Gestión de Cultivos y Lotes</h1>
             <p class="text-xs text-slate-500 mt-1">Supervisión del ciclo de vida, lecturas de sensores en tiempo real y cosecha programada.</p>
         </div>
         <div class="flex items-center gap-3">
             <span id="js-estado-sync" class="text-[11px] font-medium text-slate-400 hidden sm:inline">Sincronización automática cada 30s</span>
-            <button type="button" onclick="abrirModalCultivo()" class="px-4 py-2.5 bg-[#063221] hover:bg-emerald-900 text-white font-bold text-xs rounded-xl transition shadow-sm flex items-center gap-2">
+            <button type="button" onclick="abrirModalCultivo()" class="w-full sm:w-auto justify-center px-4 py-2.5 bg-[#063221] hover:bg-emerald-900 text-white font-bold text-xs rounded-xl transition shadow-sm flex items-center gap-2">
                 <i class="fa-solid fa-plus text-emerald-400"></i> Registrar Nuevo Lote
             </button>
         </div>
@@ -38,47 +38,47 @@
         $proximaCosecha = collect($cultivos)->filter(fn($c) => !empty($c['cosecha_estimada']))->sortBy('cosecha_estimada')->first();
         $sistemasActivos = collect($cultivos)->pluck('sistema')->unique();
     @endphp
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
-            <div>
-                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Lotes Activos</span>
-                <span class="text-2xl font-extrabold text-slate-900 mt-1 block">{{ count($cultivos) }} Lotes</span>
-                <span class="text-[11px] text-emerald-600 font-medium mt-1 inline-block">{{ number_format($totalPlantas) }} Plantas totales</span>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between gap-2 min-w-0">
+            <div class="min-w-0">
+                <span class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block truncate">Lotes Activos</span>
+                <span class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1 block truncate">{{ count($cultivos) }} Lotes</span>
+                <span class="text-[11px] text-emerald-600 font-medium mt-1 inline-block truncate">{{ number_format($totalPlantas) }} Plantas</span>
             </div>
-            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg sm:text-xl flex-shrink-0">
                 <i class="fa-solid fa-wheat-awn"></i>
             </div>
         </div>
 
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
-            <div>
-                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Sistemas Activos</span>
-                <span class="text-2xl font-extrabold text-slate-900 mt-1 block">{{ $sistemasActivos->count() }} Módulos</span>
-                <span class="text-[11px] text-slate-500 font-medium mt-1 truncate max-w-[180px] block">{{ $sistemasActivos->take(2)->implode(', ') }}</span>
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between gap-2 min-w-0">
+            <div class="min-w-0">
+                <span class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block truncate">Sistemas Activos</span>
+                <span class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1 block truncate">{{ $sistemasActivos->count() }} Módulos</span>
+                <span class="text-[11px] text-slate-500 font-medium mt-1 truncate block">{{ $sistemasActivos->take(2)->implode(', ') }}</span>
             </div>
-            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg sm:text-xl flex-shrink-0">
                 <i class="fa-solid fa-network-wired"></i>
             </div>
         </div>
 
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
-            <div>
-                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Próxima Cosecha</span>
-                <span class="text-2xl font-extrabold text-slate-900 mt-1 block">
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between gap-2 min-w-0">
+            <div class="min-w-0">
+                <span class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block truncate">Próxima Cosecha</span>
+                <span class="text-lg sm:text-2xl font-extrabold text-slate-900 mt-1 block truncate">
                     {{ $proximaCosecha ? \Carbon\Carbon::parse($proximaCosecha['cosecha_estimada'])->diffForHumans(null, true) : '—' }}
                 </span>
-                <span class="text-[11px] text-amber-600 font-medium mt-1 inline-block">{{ $proximaCosecha['lote'] ?? '' }} - {{ $proximaCosecha['nombre'] ?? 'Sin datos' }}</span>
+                <span class="text-[11px] text-amber-600 font-medium mt-1 truncate block">{{ $proximaCosecha['lote'] ?? '' }} - {{ $proximaCosecha['nombre'] ?? 'Sin datos' }}</span>
             </div>
-            <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg sm:text-xl flex-shrink-0">
                 <i class="fa-solid fa-calendar-check"></i>
             </div>
         </div>
 
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
-            <div>
-                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Conexión de Datos</span>
-                <span class="text-2xl font-extrabold {{ $firestoreActivo ? 'text-emerald-600' : 'text-amber-600' }} mt-1 block">{{ $firestoreActivo ? 'Firestore' : 'Demo' }}</span>
-                <span class="text-[11px] text-slate-500 font-medium mt-1 inline-block">
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between gap-2 min-w-0">
+            <div class="min-w-0">
+                <span class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block truncate">Conexión de Datos</span>
+                <span class="text-lg sm:text-2xl font-extrabold {{ $firestoreActivo ? 'text-emerald-600' : 'text-amber-600' }} mt-1 block truncate">{{ $firestoreActivo ? 'Firestore' : 'Demo' }}</span>
+                <span class="text-[11px] text-slate-500 font-medium mt-1 truncate block">
                     @if($firestoreActivo)
                         Datos en tiempo real
                     @else
@@ -86,29 +86,29 @@
                     @endif
                 </span>
             </div>
-            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg sm:text-xl flex-shrink-0">
                 <i class="fa-solid fa-database"></i>
             </div>
         </div>
     </div>
 
     <!-- Filter & Search Bar -->
-    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 sm:gap-4">
         <div class="relative w-full md:w-80">
             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
             <input id="buscador-cultivos" type="text" placeholder="Buscar por cultivo, lote o sistema..." onkeyup="filtrarCultivos()" class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none focus:border-emerald-500 transition">
         </div>
 
         <div class="flex items-center gap-2 w-full md:w-auto overflow-x-auto pb-1 md:pb-0" id="filtros-estado">
-            <button onclick="filtrarPorEstado('Todos', this)" class="filtro-btn px-3 py-1.5 bg-[#063221] text-white text-xs font-semibold rounded-lg shadow-sm">Todos</button>
-            <button onclick="filtrarPorEstado('Crecimiento', this)" class="filtro-btn px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold rounded-lg transition">Crecimiento</button>
-            <button onclick="filtrarPorEstado('Cosechable', this)" class="filtro-btn px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold rounded-lg transition">Cosechable</button>
-            <button onclick="filtrarPorEstado('Requiere Atención', this)" class="filtro-btn px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold rounded-lg transition">Requiere Atención</button>
+            <button onclick="filtrarPorEstado('Todos', this)" class="filtro-btn px-3 py-1.5 bg-[#063221] text-white text-xs font-semibold rounded-lg shadow-sm whitespace-nowrap">Todos</button>
+            <button onclick="filtrarPorEstado('Crecimiento', this)" class="filtro-btn px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold rounded-lg transition whitespace-nowrap">Crecimiento</button>
+            <button onclick="filtrarPorEstado('Cosechable', this)" class="filtro-btn px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold rounded-lg transition whitespace-nowrap">Cosechable</button>
+            <button onclick="filtrarPorEstado('Requiere Atención', this)" class="filtro-btn px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold rounded-lg transition whitespace-nowrap">Requiere Atención</button>
         </div>
     </div>
 
     <!-- Active Crop Batches Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="grid-cultivos">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6" id="grid-cultivos">
         @forelse($cultivos as $cultivo)
             @php
                 $colorMap = [
@@ -144,34 +144,34 @@
                     ['label' => 'Potasio',  'valor' => $historica['potasio'],          'unidad' => 'mg/kg'],
                 ] : [];
             @endphp
-            <div class="cultivo-card bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col justify-between"
+            <div class="cultivo-card bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col justify-between min-w-0"
                  data-cultivo-id="{{ $cultivo['id'] }}"
                  data-nombre="{{ strtolower($cultivo['nombre'].' '.$cultivo['lote'].' '.$cultivo['sistema']) }}"
                  data-estado="{{ $cultivo['estado'] }}">
                 <div>
                     <!-- Card Top -->
-                    <div class="p-5 border-b border-slate-100 flex items-start justify-between">
-                        <div class="flex items-center gap-3">
-                            <div class="w-12 h-12 rounded-2xl bg-{{ $color['bg'] }}-100 text-{{ $color['bg'] }}-800 flex items-center justify-center text-xl font-bold">
+                    <div class="p-4 sm:p-5 border-b border-slate-100 flex items-start justify-between gap-2">
+                        <div class="flex items-start sm:items-center gap-3 min-w-0">
+                            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-{{ $color['bg'] }}-100 text-{{ $color['bg'] }}-800 flex items-center justify-center text-lg sm:text-xl font-bold flex-shrink-0">
                                 <i class="fa-solid {{ $color['icon'] }}"></i>
                             </div>
-                            <div>
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-{{ $color['bg'] }}-700 bg-{{ $color['bg'] }}-50 px-2 py-0.5 rounded-md border border-{{ $color['bg'] }}-200/60">{{ $cultivo['sistema'] }}</span>
-                                <h3 class="text-lg font-bold text-slate-900 mt-1">{{ $cultivo['nombre'] }} ({{ $cultivo['lote'] }})</h3>
+                            <div class="min-w-0">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-{{ $color['bg'] }}-700 bg-{{ $color['bg'] }}-50 px-2 py-0.5 rounded-md border border-{{ $color['bg'] }}-200/60 inline-block truncate max-w-full">{{ $cultivo['sistema'] }}</span>
+                                <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-1 truncate">{{ $cultivo['nombre'] }} ({{ $cultivo['lote'] }})</h3>
                                 <p class="text-xs text-slate-500">{{ number_format($cultivo['plantas']) }} Plantas
                                     @if($cultivo['sembrado']) • Sembrado el {{ \Carbon\Carbon::parse($cultivo['sembrado'])->translatedFormat('d M Y') }} @endif
                                 </p>
                             </div>
                         </div>
-                        <span class="px-2.5 py-1 text-[10px] font-bold rounded-full bg-{{ $color['bg'] }}-100 text-{{ $color['bg'] }}-800 whitespace-nowrap">{{ $etiquetaEstado }}</span>
+                        <span class="px-2.5 py-1 text-[10px] font-bold rounded-full bg-{{ $color['bg'] }}-100 text-{{ $color['bg'] }}-800 whitespace-nowrap flex-shrink-0">{{ $etiquetaEstado }}</span>
                     </div>
 
                     @if($cultivo['requiere_atencion'])
-                    <div class="mx-5 mt-4 p-3 bg-red-50 border border-red-200 rounded-xl flex items-center justify-between gap-3">
+                    <div class="mx-4 sm:mx-5 mt-4 p-3 bg-red-50 border border-red-200 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
                         <p class="text-[11px] text-red-700 font-semibold flex items-center gap-1.5">
-                            <i class="fa-solid fa-triangle-exclamation"></i> {{ $cultivo['alerta_mensaje'] }}
+                            <i class="fa-solid fa-triangle-exclamation flex-shrink-0"></i> <span>{{ $cultivo['alerta_mensaje'] }}</span>
                         </p>
-                        <form method="POST" action="{{ route('cultivos.alertas.resolver', $cultivo['alerta_id']) }}" onsubmit="return confirm('¿Marcar esta alerta como revisada?');">
+                        <form method="POST" action="{{ route('cultivos.alertas.resolver', $cultivo['alerta_id']) }}" onsubmit="return confirm('¿Marcar esta alerta como revisada?');" class="self-end sm:self-auto">
                             @csrf
                             <button type="submit" class="px-2.5 py-1 bg-white border border-red-300 text-red-700 text-[10px] font-bold rounded-lg hover:bg-red-100 transition whitespace-nowrap">
                                 Marcar revisada
@@ -181,12 +181,12 @@
                     @endif
 
                     <!-- Progress & Sensor Section -->
-                    <div class="p-5 space-y-4">
+                    <div class="p-4 sm:p-5 space-y-4">
                         @if($cultivo['sensor_activo'])
-                            <div class="flex items-center justify-between text-[11px]">
-                                <span class="text-slate-500 flex items-center gap-1">
+                            <div class="flex flex-wrap items-center justify-between gap-1 text-[11px]">
+                                <span class="text-slate-500 flex flex-wrap items-center gap-1">
                                     <i class="fa-solid fa-satellite-dish text-emerald-600"></i>
-                                    {{ $cultivo['nodo_vinculado_nombre'] ?? 'Sensor' }} • Última lectura:
+                                    <span>{{ $cultivo['nodo_vinculado_nombre'] ?? 'Sensor' }} • Última lectura:</span>
                                     @if(!empty($cultivo['ultima_lectura']))
                                         <strong class="text-slate-700 js-ultima-lectura">{{ \Carbon\Carbon::parse($cultivo['ultima_lectura'])->diffForHumans() }}</strong>
                                     @else
@@ -200,8 +200,8 @@
 
                             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                                 @foreach($variablesSensor as $var)
-                                    <div class="p-2 {{ $var['bg'] }} rounded-lg text-center">
-                                        <span class="text-[9px] text-slate-500 font-medium block">{{ $var['label'] }}</span>
+                                    <div class="p-2 {{ $var['bg'] }} rounded-lg text-center min-w-0">
+                                        <span class="text-[9px] text-slate-500 font-medium block truncate">{{ $var['label'] }}</span>
                                         <span class="text-xs font-bold text-slate-800 js-valor-{{ $var['campo'] }}" data-unidad="{{ $var['unidad'] }}">
                                             @if($var['valor'] !== null)
                                                 {{ $var['valor'] }}@if($var['unidad']) <span class="text-[10px] font-semibold text-slate-600">{{ $var['unidad'] }}</span>@endif
@@ -229,7 +229,7 @@
 
                         @if(!$cultivo['sensor_activo'] && $historica)
                             <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 space-y-2">
-                                <div class="flex items-center justify-between text-[10px] text-slate-500">
+                                <div class="flex flex-wrap items-center justify-between gap-1 text-[10px] text-slate-500">
                                     <span class="font-bold uppercase tracking-wider text-slate-600">
                                         <i class="fa-solid fa-clock-rotate-left mr-1"></i> Última medición (histórica)
                                     </span>
@@ -239,8 +239,8 @@
                                 </div>
                                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                                     @foreach($variablesHistoricas as $vh)
-                                        <div class="px-2 py-1 bg-white rounded border border-slate-100 text-center">
-                                            <span class="text-[8px] text-slate-400 block">{{ $vh['label'] }}</span>
+                                        <div class="px-2 py-1 bg-white rounded border border-slate-100 text-center min-w-0">
+                                            <span class="text-[8px] text-slate-400 block truncate">{{ $vh['label'] }}</span>
                                             <span class="text-[11px] font-semibold text-slate-600">
                                                 @if($vh['valor'] !== null)
                                                     {{ $vh['valor'] }}@if($vh['unidad']) {{ $vh['unidad'] }}@endif
@@ -288,9 +288,9 @@
                         </div>
 
                         <div>
-                            <div class="flex items-center justify-between text-xs font-semibold text-slate-700 mb-1.5">
+                            <div class="flex items-center justify-between text-xs font-semibold text-slate-700 mb-1.5 gap-2">
                                 <span>Progreso del Ciclo (Día {{ $cultivo['dia_actual'] }} de {{ $cultivo['dia_total'] }})</span>
-                                <span class="text-{{ $color['bg'] }}-600">{{ $cultivo['progreso'] }}%</span>
+                                <span class="text-{{ $color['bg'] }}-600 flex-shrink-0">{{ $cultivo['progreso'] }}%</span>
                             </div>
                             <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
                                 <div class="bg-{{ $color['bg'] }}-500 h-full rounded-full" style="width: {{ $cultivo['progreso'] }}%"></div>
@@ -300,12 +300,12 @@
                 </div>
 
                 <!-- Footer Actions -->
-                <div class="p-4 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between text-xs">
+                <div class="p-3.5 sm:p-4 bg-slate-50/80 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span class="{{ $cultivo['requiere_atencion'] ? 'text-red-700 font-bold' : 'text-slate-500' }}">
                         <i class="fa-solid {{ $cultivo['requiere_atencion'] ? 'fa-triangle-exclamation' : 'fa-clock' }} {{ $cultivo['requiere_atencion'] ? '' : 'text-slate-400' }} mr-1"></i>
                         Cosecha: {{ $cultivo['cosecha_estimada'] ? \Carbon\Carbon::parse($cultivo['cosecha_estimada'])->translatedFormat('d M Y') : 'Sin definir' }}
                     </span>
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2 ml-auto">
                         <a href="{{ route('ia.index', ['cultivo' => $cultivo['id']]) }}" class="px-3 py-1.5 bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 font-bold rounded-lg transition shadow-sm inline-block text-center">
                             Detalles Lote
                         </a>
@@ -320,7 +320,7 @@
                 </div>
             </div>
         @empty
-            <div class="col-span-2 text-center py-16 text-slate-400 text-xs">
+            <div class="col-span-full text-center py-16 text-slate-400 text-xs">
                 Aún no hay cultivos registrados. Usa "Registrar Nuevo Lote" para agregar el primero.
             </div>
         @endforelse
