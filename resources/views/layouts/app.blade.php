@@ -215,7 +215,7 @@
             const el = document.getElementById(id);
             const isOpen = !el.classList.contains('hidden');
             document.querySelectorAll('[id^="dropdown-"]').forEach(d => d.classList.add('hidden'));
-            document.getElementById('modal-nuevo-cultivo')?.classList.add('hidden');
+            cerrarModalCultivo();
             if (!isOpen) el.classList.remove('hidden');
         }
         document.addEventListener('click', function (e) {
@@ -225,10 +225,18 @@
         });
         function abrirModalCultivo() {
             document.querySelectorAll('[id^="dropdown-"]').forEach(d => d.classList.add('hidden'));
-            document.getElementById('modal-nuevo-cultivo').classList.remove('hidden');
+            const modal = document.getElementById('modal-nuevo-cultivo');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
         }
         function cerrarModalCultivo() {
-            document.getElementById('modal-nuevo-cultivo').classList.add('hidden');
+            const modal = document.getElementById('modal-nuevo-cultivo');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
         }
     </script>
 

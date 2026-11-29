@@ -1,5 +1,5 @@
 <!-- Modal: Agregar Nuevo Cultivo (compartido por Panel y Cultivos) -->
-<div id="modal-nuevo-cultivo" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-3 sm:p-4">
+<div id="modal-nuevo-cultivo" class="hidden fixed inset-0 bg-black/50 z-50 items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-2xl w-full max-w-lg max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
         <div class="px-5 sm:px-6 py-4 border-b border-gray-100 flex items-center justify-between flex-shrink-0">
             <h3 class="text-sm font-bold text-gray-900 flex items-center gap-2">
