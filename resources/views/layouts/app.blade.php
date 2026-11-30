@@ -228,7 +228,9 @@
             const modal = document.getElementById('modal-nuevo-cultivo');
             if (modal) {
                 modal.classList.remove('hidden');
-                modal.classList.add('flex');
+                modal.classList.remove('flex');
+                modal.style.display = 'block';
+                modal.scrollTop = 0;
             }
         }
         function cerrarModalCultivo() {
@@ -236,6 +238,7 @@
             if (modal) {
                 modal.classList.add('hidden');
                 modal.classList.remove('flex');
+                modal.style.display = 'none';
             }
         }
     </script>

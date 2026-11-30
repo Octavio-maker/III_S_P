@@ -1,16 +1,16 @@
 <!-- Modal: Agregar Nuevo Cultivo (compartido por Panel y Cultivos) -->
-<div id="modal-nuevo-cultivo" class="hidden fixed inset-0 bg-black/50 z-50 items-center justify-center p-3 sm:p-4">
-    <div class="bg-white rounded-2xl w-full max-w-lg max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
-        <div class="px-5 sm:px-6 py-4 border-b border-gray-100 flex items-center justify-between flex-shrink-0">
+<div id="modal-nuevo-cultivo" style="display: none; z-index: 9999;" class="fixed inset-0 bg-black/60 overflow-y-auto px-3 py-6 sm:p-6">
+    <div class="bg-white rounded-2xl w-full max-w-lg mx-auto shadow-2xl border border-gray-200 relative">
+        <div class="px-5 sm:px-6 py-4 border-b border-gray-100 flex items-center justify-between">
             <h3 class="text-sm font-bold text-gray-900 flex items-center gap-2">
                 <i class="fa-solid fa-seedling text-emerald-600"></i> Registrar Nuevo Cultivo
             </h3>
             <button type="button" onclick="cerrarModalCultivo()" class="text-gray-400 hover:text-gray-700 p-1">
-                <i class="fa-solid fa-xmark"></i>
+                <i class="fa-solid fa-xmark text-base"></i>
             </button>
         </div>
 
-        <form id="form-nuevo-cultivo" method="POST" action="{{ route('cultivos.store') }}" class="px-5 sm:px-6 py-4 sm:py-5 space-y-4 overflow-y-auto">
+        <form id="form-nuevo-cultivo" method="POST" action="{{ route('cultivos.store') }}" class="px-5 sm:px-6 py-4 sm:py-5 space-y-4">
             @csrf
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -75,11 +75,11 @@
                 Los rangos ideales de temperatura, humedad, pH, CE y NPK se asignan automáticamente según el <strong>tipo de cultivo</strong> y se comparan contra las lecturas reales del sensor que vincules.
             </div>
 
-            <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 sm:gap-3 pt-2">
-                <button type="button" onclick="cerrarModalCultivo()" class="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-xl transition text-center">
+            <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 sm:gap-3 pt-2 pb-2">
+                <button type="button" onclick="cerrarModalCultivo()" class="px-4 py-2.5 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-xl transition text-center">
                     Cancelar
                 </button>
-                <button id="btn-guardar-cultivo" type="submit" class="px-4 py-2.5 sm:py-2 bg-[#063221] hover:bg-[#042317] text-white text-xs font-bold rounded-xl transition shadow-sm flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                <button id="btn-guardar-cultivo" type="submit" class="px-4 py-2.5 bg-[#063221] hover:bg-[#042317] text-white text-xs font-bold rounded-xl transition shadow-sm flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
                     <i class="fa-solid fa-check"></i> <span>Guardar Cultivo</span>
                 </button>
             </div>
